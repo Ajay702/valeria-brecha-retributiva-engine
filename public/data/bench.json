@@ -1,0 +1,2459 @@
+{
+ "companies": 300,
+ "groups_total": 1520,
+ "groups_tested": 1329,
+ "groups_suppressed": 191,
+ "positives": 682,
+ "methods": {
+  "naive_monthly": {
+   "label": "A. Excel register, monthly pay",
+   "precision": 0.5448,
+   "recall": 0.5176,
+   "f1": 0.5308,
+   "tp": 353,
+   "fp": 295,
+   "fn": 329,
+   "ci": {
+    "precision": [
+     0.5065,
+     0.5858
+    ],
+    "recall": [
+     0.4799,
+     0.5542
+    ],
+    "f1": [
+     0.4984,
+     0.5624
+    ]
+   }
+  },
+  "raw_hourly": {
+   "label": "B. Raw hourly gap",
+   "precision": 0.6672,
+   "recall": 0.6613,
+   "f1": 0.6642,
+   "tp": 451,
+   "fp": 225,
+   "fn": 231,
+   "ci": {
+    "precision": [
+     0.6276,
+     0.7064
+    ],
+    "recall": [
+     0.6248,
+     0.6963
+    ],
+    "f1": [
+     0.6294,
+     0.6954
+    ]
+   }
+  },
+  "engine": {
+   "label": "This engine, unexplained gap",
+   "precision": 0.9194,
+   "recall": 0.8695,
+   "f1": 0.8937,
+   "tp": 593,
+   "fp": 52,
+   "fn": 89,
+   "ci": {
+    "precision": [
+     0.8974,
+     0.9405
+    ],
+    "recall": [
+     0.8449,
+     0.893
+    ],
+    "f1": [
+     0.8764,
+     0.9103
+    ]
+   }
+  },
+  "engine_strict": {
+   "label": "This engine, only if the whole CI is above 5%",
+   "precision": 1.0,
+   "recall": 0.3886,
+   "f1": 0.5597,
+   "tp": 265,
+   "fp": 0,
+   "fn": 417,
+   "ci": {
+    "precision": [
+     1.0,
+     1.0
+    ],
+    "recall": [
+     0.3497,
+     0.4286
+    ],
+    "f1": [
+     0.5182,
+     0.6
+    ]
+   }
+  }
+ },
+ "mae": 1.2277,
+ "mae_ci": [
+  1.1653,
+  1.2924
+ ],
+ "mae_raw_hourly": 4.9007,
+ "coverage": {
+  "k": 1272,
+  "n": 1329,
+  "p": 0.9571,
+  "lo": 0.9448,
+  "hi": 0.9667
+ },
+ "confounded_false_flags": {
+  "n": 225,
+  "engine": [
+   0.1289,
+   0.0913,
+   0.179
+  ],
+  "raw_hourly": 1.0
+ },
+ "naive_false_flag_groups": {
+  "n": 295,
+  "engine": [
+   0.1051,
+   0.075,
+   0.1453
+  ]
+ },
+ "masked": {
+  "n": 231,
+  "engine_recall": [
+   0.8095,
+   0.754,
+   0.8549
+  ]
+ },
+ "calibration": [
+  {
+   "planted": 0.0,
+   "n": 214,
+   "truth": 0.0,
+   "engine": -0.0235,
+   "raw_hourly": -0.1618,
+   "naive_monthly": -1.1275,
+   "engine_flag_rate": 0.0093,
+   "coverage": 0.9673
+  },
+  {
+   "planted": 2.0,
+   "n": 226,
+   "truth": 1.8755,
+   "engine": 1.8024,
+   "raw_hourly": 2.0603,
+   "naive_monthly": 2.9256,
+   "engine_flag_rate": 0.0265,
+   "coverage": 0.9602
+  },
+  {
+   "planted": 4.0,
+   "n": 207,
+   "truth": 3.7557,
+   "engine": 3.9348,
+   "raw_hourly": 4.2856,
+   "naive_monthly": 2.7824,
+   "engine_flag_rate": 0.2126,
+   "coverage": 0.9469
+  },
+  {
+   "planted": 6.0,
+   "n": 229,
+   "truth": 5.6097,
+   "engine": 5.7624,
+   "raw_hourly": 5.8602,
+   "naive_monthly": 4.8047,
+   "engine_flag_rate": 0.69,
+   "coverage": 0.952
+  },
+  {
+   "planted": 8.0,
+   "n": 229,
+   "truth": 7.4392,
+   "engine": 7.2091,
+   "raw_hourly": 6.3634,
+   "naive_monthly": 5.4839,
+   "engine_flag_rate": 0.9258,
+   "coverage": 0.9607
+  },
+  {
+   "planted": 10.0,
+   "n": 224,
+   "truth": 9.2275,
+   "engine": 9.1234,
+   "raw_hourly": 9.2414,
+   "naive_monthly": 5.1233,
+   "engine_flag_rate": 0.9955,
+   "coverage": 0.9554
+  }
+ ],
+ "misses": [
+  {
+   "company": 1186,
+   "group": "Pisos y limpieza",
+   "n_men": 5,
+   "n_women": 87,
+   "planted": 8.0,
+   "truth": 7.184,
+   "unexplained": 0.5979,
+   "ci": [
+    -3.1827,
+    4.24
+   ],
+   "raw_hourly": -5.5202,
+   "naive_monthly": -12.753,
+   "verdict": "ok"
+  },
+  {
+   "company": 1084,
+   "group": "Pisos y limpieza",
+   "n_men": 6,
+   "n_women": 35,
+   "planted": 0.0,
+   "truth": 0.0,
+   "unexplained": 6.4113,
+   "ci": [
+    0.5184,
+    11.9551
+   ],
+   "raw_hourly": -0.6744,
+   "naive_monthly": -28.7343,
+   "verdict": "likely"
+  },
+  {
+   "company": 1128,
+   "group": "Gestión y mandos",
+   "n_men": 10,
+   "n_women": 6,
+   "planted": 8.0,
+   "truth": 7.3304,
+   "unexplained": 1.4117,
+   "ci": [
+    -3.4246,
+    6.0219
+   ],
+   "raw_hourly": -13.7721,
+   "naive_monthly": -32.5647,
+   "verdict": "review"
+  },
+  {
+   "company": 1266,
+   "group": "Recepción",
+   "n_men": 15,
+   "n_women": 23,
+   "planted": 4.0,
+   "truth": 3.7267,
+   "unexplained": 9.3854,
+   "ci": [
+    3.2883,
+    15.0981
+   ],
+   "raw_hourly": 13.0622,
+   "naive_monthly": 16.3117,
+   "verdict": "likely"
+  },
+  {
+   "company": 1051,
+   "group": "Cocina",
+   "n_men": 18,
+   "n_women": 13,
+   "planted": 0.0,
+   "truth": 0.0,
+   "unexplained": 5.4209,
+   "ci": [
+    0.6517,
+    9.9611
+   ],
+   "raw_hourly": 6.8356,
+   "naive_monthly": -8.3448,
+   "verdict": "likely"
+  },
+  {
+   "company": 1267,
+   "group": "Sala y bar",
+   "n_men": 20,
+   "n_women": 19,
+   "planted": 4.0,
+   "truth": 3.6656,
+   "unexplained": 8.8339,
+   "ci": [
+    4.4532,
+    13.0137
+   ],
+   "raw_hourly": -2.3504,
+   "naive_monthly": -17.987,
+   "verdict": "likely"
+  },
+  {
+   "company": 1131,
+   "group": "Sala y bar",
+   "n_men": 9,
+   "n_women": 17,
+   "planted": 10.0,
+   "truth": 9.3013,
+   "unexplained": 4.4462,
+   "ci": [
+    -1.4561,
+    10.0051
+   ],
+   "raw_hourly": 14.4607,
+   "naive_monthly": -1.1925,
+   "verdict": "review"
+  },
+  {
+   "company": 1263,
+   "group": "Servicios técnicos",
+   "n_men": 32,
+   "n_women": 6,
+   "planted": 6.0,
+   "truth": 5.6959,
+   "unexplained": 0.9618,
+   "ci": [
+    -2.8405,
+    4.6236
+   ],
+   "raw_hourly": 4.6302,
+   "naive_monthly": -13.1044,
+   "verdict": "ok"
+  },
+  {
+   "company": 1190,
+   "group": "Servicios técnicos",
+   "n_men": 40,
+   "n_women": 6,
+   "planted": 8.0,
+   "truth": 7.4955,
+   "unexplained": 2.8481,
+   "ci": [
+    -1.0296,
+    6.5769
+   ],
+   "raw_hourly": 5.3495,
+   "naive_monthly": 6.2871,
+   "verdict": "review"
+  },
+  {
+   "company": 1211,
+   "group": "Servicios técnicos",
+   "n_men": 30,
+   "n_women": 7,
+   "planted": 6.0,
+   "truth": 5.7769,
+   "unexplained": 1.1661,
+   "ci": [
+    -3.0821,
+    5.2392
+   ],
+   "raw_hourly": 6.9498,
+   "naive_monthly": -6.5633,
+   "verdict": "review"
+  },
+  {
+   "company": 1104,
+   "group": "Gestión y mandos",
+   "n_men": 18,
+   "n_women": 17,
+   "planted": 8.0,
+   "truth": 7.2981,
+   "unexplained": 2.7391,
+   "ci": [
+    -1.8017,
+    7.0774
+   ],
+   "raw_hourly": 5.1142,
+   "naive_monthly": 15.2103,
+   "verdict": "review"
+  },
+  {
+   "company": 1142,
+   "group": "Servicios técnicos",
+   "n_men": 16,
+   "n_women": 5,
+   "planted": 6.0,
+   "truth": 5.4875,
+   "unexplained": 0.9724,
+   "ci": [
+    -7.393,
+    8.6862
+   ],
+   "raw_hourly": -7.2553,
+   "naive_monthly": -22.8083,
+   "verdict": "review"
+  },
+  {
+   "company": 1242,
+   "group": "Gestión y mandos",
+   "n_men": 8,
+   "n_women": 10,
+   "planted": 6.0,
+   "truth": 5.6434,
+   "unexplained": 1.1767,
+   "ci": [
+    -6.7036,
+    8.475
+   ],
+   "raw_hourly": 6.6646,
+   "naive_monthly": 9.8763,
+   "verdict": "review"
+  },
+  {
+   "company": 1077,
+   "group": "Recepción",
+   "n_men": 12,
+   "n_women": 20,
+   "planted": 6.0,
+   "truth": 5.339,
+   "unexplained": 1.0998,
+   "ci": [
+    -4.5412,
+    6.4364
+   ],
+   "raw_hourly": -6.7194,
+   "naive_monthly": 14.9304,
+   "verdict": "review"
+  },
+  {
+   "company": 1237,
+   "group": "Recepción",
+   "n_men": 10,
+   "n_women": 25,
+   "planted": 4.0,
+   "truth": 3.6034,
+   "unexplained": 7.8323,
+   "ci": [
+    3.049,
+    12.3796
+   ],
+   "raw_hourly": -8.402,
+   "naive_monthly": -29.0246,
+   "verdict": "likely"
+  },
+  {
+   "company": 1150,
+   "group": "Cocina",
+   "n_men": 26,
+   "n_women": 23,
+   "planted": 2.0,
+   "truth": 2.0192,
+   "unexplained": 6.1102,
+   "ci": [
+    3.3889,
+    8.7548
+   ],
+   "raw_hourly": 12.3285,
+   "naive_monthly": 21.9056,
+   "verdict": "likely"
+  },
+  {
+   "company": 1007,
+   "group": "Gestión y mandos",
+   "n_men": 7,
+   "n_women": 5,
+   "planted": 8.0,
+   "truth": 7.346,
+   "unexplained": 3.3747,
+   "ci": [
+    -22.2853,
+    23.6502
+   ],
+   "raw_hourly": 16.0499,
+   "naive_monthly": 2.9367,
+   "verdict": "review"
+  },
+  {
+   "company": 1292,
+   "group": "Recepción",
+   "n_men": 22,
+   "n_women": 42,
+   "planted": 8.0,
+   "truth": 7.5521,
+   "unexplained": 3.6476,
+   "ci": [
+    1.2787,
+    5.9597
+   ],
+   "raw_hourly": 0.2863,
+   "naive_monthly": -3.2658,
+   "verdict": "review"
+  },
+  {
+   "company": 1253,
+   "group": "Gestión y mandos",
+   "n_men": 24,
+   "n_women": 13,
+   "planted": 4.0,
+   "truth": 3.5582,
+   "unexplained": 7.3211,
+   "ci": [
+    4.141,
+    10.3957
+   ],
+   "raw_hourly": -1.9192,
+   "naive_monthly": 10.4594,
+   "verdict": "likely"
+  },
+  {
+   "company": 1196,
+   "group": "Cocina",
+   "n_men": 32,
+   "n_women": 13,
+   "planted": 2.0,
+   "truth": 1.9303,
+   "unexplained": 5.5639,
+   "ci": [
+    2.357,
+    8.6654
+   ],
+   "raw_hourly": 15.515,
+   "naive_monthly": 13.4553,
+   "verdict": "likely"
+  },
+  {
+   "company": 1054,
+   "group": "Recepción",
+   "n_men": 6,
+   "n_women": 18,
+   "planted": 8.0,
+   "truth": 7.4414,
+   "unexplained": 3.9509,
+   "ci": [
+    -2.3068,
+    9.8259
+   ],
+   "raw_hourly": 1.6793,
+   "naive_monthly": 7.2426,
+   "verdict": "review"
+  },
+  {
+   "company": 1019,
+   "group": "Gestión y mandos",
+   "n_men": 10,
+   "n_women": 5,
+   "planted": 4.0,
+   "truth": 3.7258,
+   "unexplained": 7.1142,
+   "ci": [
+    2.338,
+    11.6569
+   ],
+   "raw_hourly": 3.6494,
+   "naive_monthly": 19.6196,
+   "verdict": "likely"
+  },
+  {
+   "company": 1033,
+   "group": "Gestión y mandos",
+   "n_men": 19,
+   "n_women": 13,
+   "planted": 8.0,
+   "truth": 6.9489,
+   "unexplained": 3.612,
+   "ci": [
+    -0.2978,
+    7.3693
+   ],
+   "raw_hourly": -8.9792,
+   "naive_monthly": -35.3581,
+   "verdict": "review"
+  },
+  {
+   "company": 1010,
+   "group": "Gestión y mandos",
+   "n_men": 13,
+   "n_women": 16,
+   "planted": 2.0,
+   "truth": 1.8387,
+   "unexplained": 5.174,
+   "ci": [
+    2.4703,
+    7.8027
+   ],
+   "raw_hourly": 13.8468,
+   "naive_monthly": 32.9548,
+   "verdict": "likely"
+  },
+  {
+   "company": 1153,
+   "group": "Recepción",
+   "n_men": 8,
+   "n_women": 17,
+   "planted": 2.0,
+   "truth": 1.7677,
+   "unexplained": 5.0898,
+   "ci": [
+    1.3141,
+    8.7212
+   ],
+   "raw_hourly": 5.6722,
+   "naive_monthly": 14.5181,
+   "verdict": "likely"
+  },
+  {
+   "company": 1265,
+   "group": "Sala y bar",
+   "n_men": 18,
+   "n_women": 25,
+   "planted": 6.0,
+   "truth": 5.7176,
+   "unexplained": 2.4006,
+   "ci": [
+    -2.0486,
+    6.6558
+   ],
+   "raw_hourly": 7.732,
+   "naive_monthly": -9.5235,
+   "verdict": "review"
+  },
+  {
+   "company": 1236,
+   "group": "Gestión y mandos",
+   "n_men": 59,
+   "n_women": 22,
+   "planted": 6.0,
+   "truth": 5.5486,
+   "unexplained": 2.2458,
+   "ci": [
+    -0.19,
+    4.6224
+   ],
+   "raw_hourly": -8.0404,
+   "naive_monthly": -39.5197,
+   "verdict": "ok"
+  },
+  {
+   "company": 1203,
+   "group": "Pisos y limpieza",
+   "n_men": 13,
+   "n_women": 70,
+   "planted": 2.0,
+   "truth": 1.7713,
+   "unexplained": 5.0332,
+   "ci": [
+    2.9854,
+    7.0378
+   ],
+   "raw_hourly": -1.5757,
+   "naive_monthly": 5.0176,
+   "verdict": "likely"
+  },
+  {
+   "company": 1202,
+   "group": "Recepción",
+   "n_men": 13,
+   "n_women": 31,
+   "planted": 2.0,
+   "truth": 2.0147,
+   "unexplained": 5.2423,
+   "ci": [
+    1.3868,
+    8.9471
+   ],
+   "raw_hourly": 15.3326,
+   "naive_monthly": 1.7014,
+   "verdict": "likely"
+  },
+  {
+   "company": 1039,
+   "group": "Cocina",
+   "n_men": 70,
+   "n_women": 18,
+   "planted": 4.0,
+   "truth": 3.9255,
+   "unexplained": 7.1039,
+   "ci": [
+    4.1568,
+    9.9605
+   ],
+   "raw_hourly": 9.0588,
+   "naive_monthly": 14.1926,
+   "verdict": "likely"
+  },
+  {
+   "company": 1199,
+   "group": "Sala y bar",
+   "n_men": 22,
+   "n_women": 30,
+   "planted": 4.0,
+   "truth": 3.8542,
+   "unexplained": 6.9278,
+   "ci": [
+    2.7876,
+    10.8918
+   ],
+   "raw_hourly": 11.6144,
+   "naive_monthly": 24.9204,
+   "verdict": "likely"
+  },
+  {
+   "company": 1298,
+   "group": "Servicios técnicos",
+   "n_men": 28,
+   "n_women": 5,
+   "planted": 8.0,
+   "truth": 6.8261,
+   "unexplained": 3.7881,
+   "ci": [
+    -0.2511,
+    7.6645
+   ],
+   "raw_hourly": -12.4585,
+   "naive_monthly": 17.1936,
+   "verdict": "review"
+  },
+  {
+   "company": 1020,
+   "group": "Gestión y mandos",
+   "n_men": 20,
+   "n_women": 15,
+   "planted": 6.0,
+   "truth": 5.6173,
+   "unexplained": 2.5881,
+   "ci": [
+    -1.201,
+    6.2355
+   ],
+   "raw_hourly": 0.857,
+   "naive_monthly": -27.8959,
+   "verdict": "review"
+  },
+  {
+   "company": 1084,
+   "group": "Sala y bar",
+   "n_men": 11,
+   "n_women": 26,
+   "planted": 6.0,
+   "truth": 5.6319,
+   "unexplained": 2.6108,
+   "ci": [
+    -0.5174,
+    5.6416
+   ],
+   "raw_hourly": 3.764,
+   "naive_monthly": 20.7589,
+   "verdict": "review"
+  },
+  {
+   "company": 1238,
+   "group": "Cocina",
+   "n_men": 17,
+   "n_women": 6,
+   "planted": 4.0,
+   "truth": 3.7545,
+   "unexplained": 6.7179,
+   "ci": [
+    -0.2115,
+    13.1682
+   ],
+   "raw_hourly": 7.9927,
+   "naive_monthly": -14.4709,
+   "verdict": "likely"
+  },
+  {
+   "company": 1233,
+   "group": "Sala y bar",
+   "n_men": 43,
+   "n_women": 77,
+   "planted": 4.0,
+   "truth": 3.8376,
+   "unexplained": 6.7881,
+   "ci": [
+    4.7147,
+    8.8164
+   ],
+   "raw_hourly": 11.947,
+   "naive_monthly": 34.5364,
+   "verdict": "likely"
+  },
+  {
+   "company": 1158,
+   "group": "Recepción",
+   "n_men": 24,
+   "n_women": 40,
+   "planted": 4.0,
+   "truth": 3.7097,
+   "unexplained": 6.5304,
+   "ci": [
+    3.9157,
+    9.0738
+   ],
+   "raw_hourly": 1.8006,
+   "naive_monthly": 11.1649,
+   "verdict": "likely"
+  },
+  {
+   "company": 1017,
+   "group": "Recepción",
+   "n_men": 19,
+   "n_women": 55,
+   "planted": 6.0,
+   "truth": 5.703,
+   "unexplained": 2.904,
+   "ci": [
+    0.1751,
+    5.5583
+   ],
+   "raw_hourly": 5.2107,
+   "naive_monthly": 5.6389,
+   "verdict": "review"
+  },
+  {
+   "company": 1210,
+   "group": "Gestión y mandos",
+   "n_men": 10,
+   "n_women": 5,
+   "planted": 8.0,
+   "truth": 7.3424,
+   "unexplained": 4.5897,
+   "ci": [
+    -3.0719,
+    11.6819
+   ],
+   "raw_hourly": -1.4423,
+   "naive_monthly": -6.6132,
+   "verdict": "review"
+  },
+  {
+   "company": 1103,
+   "group": "Gestión y mandos",
+   "n_men": 35,
+   "n_women": 15,
+   "planted": 4.0,
+   "truth": 3.7776,
+   "unexplained": 6.5297,
+   "ci": [
+    3.69,
+    9.2857
+   ],
+   "raw_hourly": 0.9322,
+   "naive_monthly": 20.0882,
+   "verdict": "likely"
+  },
+  {
+   "company": 1080,
+   "group": "Pisos y limpieza",
+   "n_men": 7,
+   "n_women": 120,
+   "planted": 8.0,
+   "truth": 7.5749,
+   "unexplained": 4.8459,
+   "ci": [
+    -0.3064,
+    9.7335
+   ],
+   "raw_hourly": 5.0023,
+   "naive_monthly": 12.7572,
+   "verdict": "review"
+  },
+  {
+   "company": 1158,
+   "group": "Cocina",
+   "n_men": 79,
+   "n_women": 46,
+   "planted": 4.0,
+   "truth": 3.709,
+   "unexplained": 6.4288,
+   "ci": [
+    3.7635,
+    9.0202
+   ],
+   "raw_hourly": 0.9221,
+   "naive_monthly": -23.5675,
+   "verdict": "likely"
+  },
+  {
+   "company": 1102,
+   "group": "Sala y bar",
+   "n_men": 136,
+   "n_women": 94,
+   "planted": 4.0,
+   "truth": 4.0498,
+   "unexplained": 6.7355,
+   "ci": [
+    4.6852,
+    8.7418
+   ],
+   "raw_hourly": 12.0381,
+   "naive_monthly": 33.9564,
+   "verdict": "likely"
+  },
+  {
+   "company": 1137,
+   "group": "Gestión y mandos",
+   "n_men": 25,
+   "n_women": 17,
+   "planted": 4.0,
+   "truth": 3.7052,
+   "unexplained": 6.3801,
+   "ci": [
+    2.6379,
+    9.9783
+   ],
+   "raw_hourly": 7.13,
+   "naive_monthly": 2.4583,
+   "verdict": "likely"
+  },
+  {
+   "company": 1012,
+   "group": "Gestión y mandos",
+   "n_men": 36,
+   "n_women": 39,
+   "planted": 8.0,
+   "truth": 7.5659,
+   "unexplained": 4.8923,
+   "ci": [
+    2.0762,
+    7.6273
+   ],
+   "raw_hourly": -2.5729,
+   "naive_monthly": -23.5596,
+   "verdict": "review"
+  },
+  {
+   "company": 1192,
+   "group": "Pisos y limpieza",
+   "n_men": 6,
+   "n_women": 97,
+   "planted": 8.0,
+   "truth": 7.3731,
+   "unexplained": 4.7421,
+   "ci": [
+    1.3091,
+    8.0558
+   ],
+   "raw_hourly": 6.3728,
+   "naive_monthly": -23.3779,
+   "verdict": "review"
+  },
+  {
+   "company": 1066,
+   "group": "Sala y bar",
+   "n_men": 100,
+   "n_women": 81,
+   "planted": 4.0,
+   "truth": 3.9341,
+   "unexplained": 6.5203,
+   "ci": [
+    4.3786,
+    8.614
+   ],
+   "raw_hourly": 14.5299,
+   "naive_monthly": 29.0396,
+   "verdict": "likely"
+  },
+  {
+   "company": 1039,
+   "group": "Sala y bar",
+   "n_men": 39,
+   "n_women": 78,
+   "planted": 6.0,
+   "truth": 5.5221,
+   "unexplained": 2.9746,
+   "ci": [
+    -0.5755,
+    6.3994
+   ],
+   "raw_hourly": 3.8767,
+   "naive_monthly": 16.9117,
+   "verdict": "review"
+  },
+  {
+   "company": 1097,
+   "group": "Cocina",
+   "n_men": 106,
+   "n_women": 62,
+   "planted": 8.0,
+   "truth": 7.4321,
+   "unexplained": 4.9113,
+   "ci": [
+    3.0002,
+    6.7847
+   ],
+   "raw_hourly": 9.8519,
+   "naive_monthly": -1.1972,
+   "verdict": "review"
+  },
+  {
+   "company": 1138,
+   "group": "Servicios técnicos",
+   "n_men": 26,
+   "n_women": 6,
+   "planted": 8.0,
+   "truth": 7.3297,
+   "unexplained": 4.8308,
+   "ci": [
+    -0.3185,
+    9.7158
+   ],
+   "raw_hourly": -4.429,
+   "naive_monthly": -19.7852,
+   "verdict": "review"
+  },
+  {
+   "company": 1065,
+   "group": "Cocina",
+   "n_men": 28,
+   "n_women": 19,
+   "planted": 4.0,
+   "truth": 3.9844,
+   "unexplained": 6.4691,
+   "ci": [
+    3.1895,
+    9.6376
+   ],
+   "raw_hourly": 12.0132,
+   "naive_monthly": 32.0374,
+   "verdict": "likely"
+  },
+  {
+   "company": 1080,
+   "group": "Gestión y mandos",
+   "n_men": 26,
+   "n_women": 25,
+   "planted": 8.0,
+   "truth": 7.3318,
+   "unexplained": 4.9105,
+   "ci": [
+    1.8355,
+    7.8892
+   ],
+   "raw_hourly": 2.263,
+   "naive_monthly": -18.1509,
+   "verdict": "review"
+  },
+  {
+   "company": 1224,
+   "group": "Gestión y mandos",
+   "n_men": 25,
+   "n_women": 10,
+   "planted": 6.0,
+   "truth": 5.7032,
+   "unexplained": 3.2897,
+   "ci": [
+    -1.0263,
+    7.4212
+   ],
+   "raw_hourly": 7.9693,
+   "naive_monthly": 5.4555,
+   "verdict": "review"
+  },
+  {
+   "company": 1214,
+   "group": "Cocina",
+   "n_men": 46,
+   "n_women": 23,
+   "planted": 6.0,
+   "truth": 5.473,
+   "unexplained": 3.1051,
+   "ci": [
+    0.5051,
+    5.6371
+   ],
+   "raw_hourly": 8.8974,
+   "naive_monthly": -15.3084,
+   "verdict": "review"
+  },
+  {
+   "company": 1016,
+   "group": "Servicios técnicos",
+   "n_men": 39,
+   "n_women": 5,
+   "planted": 4.0,
+   "truth": 3.7777,
+   "unexplained": 6.1425,
+   "ci": [
+    1.935,
+    10.1695
+   ],
+   "raw_hourly": 14.3761,
+   "naive_monthly": 17.6606,
+   "verdict": "likely"
+  },
+  {
+   "company": 1008,
+   "group": "Sala y bar",
+   "n_men": 134,
+   "n_women": 91,
+   "planted": 6.0,
+   "truth": 5.669,
+   "unexplained": 3.3089,
+   "ci": [
+    0.8291,
+    5.7268
+   ],
+   "raw_hourly": 7.5965,
+   "naive_monthly": 15.1479,
+   "verdict": "review"
+  },
+  {
+   "company": 1027,
+   "group": "Recepción",
+   "n_men": 6,
+   "n_women": 12,
+   "planted": 8.0,
+   "truth": 7.2412,
+   "unexplained": 4.882,
+   "ci": [
+    -0.9742,
+    10.3986
+   ],
+   "raw_hourly": -1.5838,
+   "naive_monthly": 3.9449,
+   "verdict": "review"
+  },
+  {
+   "company": 1009,
+   "group": "Cocina",
+   "n_men": 48,
+   "n_women": 17,
+   "planted": 4.0,
+   "truth": 4.0,
+   "unexplained": 6.3146,
+   "ci": [
+    3.0869,
+    9.4349
+   ],
+   "raw_hourly": 12.9608,
+   "naive_monthly": 19.6943,
+   "verdict": "likely"
+  },
+  {
+   "company": 1239,
+   "group": "Cocina",
+   "n_men": 27,
+   "n_women": 11,
+   "planted": 6.0,
+   "truth": 5.8889,
+   "unexplained": 3.6063,
+   "ci": [
+    -0.6731,
+    7.7038
+   ],
+   "raw_hourly": 6.3235,
+   "naive_monthly": 27.5598,
+   "verdict": "review"
+  },
+  {
+   "company": 1118,
+   "group": "Pisos y limpieza",
+   "n_men": 5,
+   "n_women": 63,
+   "planted": 6.0,
+   "truth": 5.4161,
+   "unexplained": 3.1502,
+   "ci": [
+    -1.2274,
+    7.3385
+   ],
+   "raw_hourly": 7.2947,
+   "naive_monthly": 20.6711,
+   "verdict": "review"
+  },
+  {
+   "company": 1169,
+   "group": "Cocina",
+   "n_men": 18,
+   "n_women": 7,
+   "planted": 6.0,
+   "truth": 5.8837,
+   "unexplained": 3.634,
+   "ci": [
+    -1.1898,
+    8.228
+   ],
+   "raw_hourly": 14.9542,
+   "naive_monthly": 0.4125,
+   "verdict": "review"
+  },
+  {
+   "company": 1203,
+   "group": "Gestión y mandos",
+   "n_men": 26,
+   "n_women": 12,
+   "planted": 6.0,
+   "truth": 5.6778,
+   "unexplained": 3.4407,
+   "ci": [
+    -2.3943,
+    8.9432
+   ],
+   "raw_hourly": -10.4606,
+   "naive_monthly": -49.9313,
+   "verdict": "review"
+  },
+  {
+   "company": 1192,
+   "group": "Gestión y mandos",
+   "n_men": 28,
+   "n_women": 28,
+   "planted": 6.0,
+   "truth": 5.4954,
+   "unexplained": 3.2669,
+   "ci": [
+    0.0575,
+    6.3732
+   ],
+   "raw_hourly": 8.7694,
+   "naive_monthly": 18.2489,
+   "verdict": "review"
+  },
+  {
+   "company": 1044,
+   "group": "Sala y bar",
+   "n_men": 56,
+   "n_women": 63,
+   "planted": 4.0,
+   "truth": 3.95,
+   "unexplained": 6.1491,
+   "ci": [
+    3.8316,
+    8.4108
+   ],
+   "raw_hourly": 13.3683,
+   "naive_monthly": 21.2706,
+   "verdict": "likely"
+  },
+  {
+   "company": 1224,
+   "group": "Cocina",
+   "n_men": 49,
+   "n_women": 21,
+   "planted": 6.0,
+   "truth": 5.4403,
+   "unexplained": 3.3805,
+   "ci": [
+    -1.5791,
+    8.0979
+   ],
+   "raw_hourly": -2.4635,
+   "naive_monthly": 11.19,
+   "verdict": "review"
+  },
+  {
+   "company": 1054,
+   "group": "Pisos y limpieza",
+   "n_men": 7,
+   "n_women": 57,
+   "planted": 4.0,
+   "truth": 3.7105,
+   "unexplained": 5.7645,
+   "ci": [
+    1.734,
+    9.6297
+   ],
+   "raw_hourly": 5.5097,
+   "naive_monthly": -9.8693,
+   "verdict": "likely"
+  },
+  {
+   "company": 1149,
+   "group": "Gestión y mandos",
+   "n_men": 43,
+   "n_women": 37,
+   "planted": 6.0,
+   "truth": 5.5533,
+   "unexplained": 3.6891,
+   "ci": [
+    0.8714,
+    6.4266
+   ],
+   "raw_hourly": 5.0967,
+   "naive_monthly": 16.5612,
+   "verdict": "review"
+  },
+  {
+   "company": 1113,
+   "group": "Sala y bar",
+   "n_men": 23,
+   "n_women": 23,
+   "planted": 4.0,
+   "truth": 3.6858,
+   "unexplained": 5.5373,
+   "ci": [
+    1.6235,
+    9.2954
+   ],
+   "raw_hourly": 4.3467,
+   "naive_monthly": -14.6309,
+   "verdict": "likely"
+  },
+  {
+   "company": 1226,
+   "group": "Servicios técnicos",
+   "n_men": 56,
+   "n_women": 8,
+   "planted": 4.0,
+   "truth": 3.9186,
+   "unexplained": 5.7653,
+   "ci": [
+    2.2522,
+    9.1521
+   ],
+   "raw_hourly": 9.7127,
+   "naive_monthly": 18.8378,
+   "verdict": "likely"
+  },
+  {
+   "company": 1236,
+   "group": "Pisos y limpieza",
+   "n_men": 46,
+   "n_women": 155,
+   "planted": 4.0,
+   "truth": 3.7161,
+   "unexplained": 5.5391,
+   "ci": [
+    3.4343,
+    7.5981
+   ],
+   "raw_hourly": 5.8344,
+   "naive_monthly": -1.7678,
+   "verdict": "likely"
+  },
+  {
+   "company": 1055,
+   "group": "Recepción",
+   "n_men": 5,
+   "n_women": 21,
+   "planted": 6.0,
+   "truth": 5.2289,
+   "unexplained": 3.4119,
+   "ci": [
+    -1.3281,
+    7.9302
+   ],
+   "raw_hourly": -3.4384,
+   "naive_monthly": -59.7319,
+   "verdict": "review"
+  },
+  {
+   "company": 1163,
+   "group": "Servicios técnicos",
+   "n_men": 23,
+   "n_women": 6,
+   "planted": 4.0,
+   "truth": 3.6431,
+   "unexplained": 5.4597,
+   "ci": [
+    1.5067,
+    9.254
+   ],
+   "raw_hourly": 1.3632,
+   "naive_monthly": -2.269,
+   "verdict": "likely"
+  },
+  {
+   "company": 1022,
+   "group": "Recepción",
+   "n_men": 8,
+   "n_women": 24,
+   "planted": 4.0,
+   "truth": 3.7033,
+   "unexplained": 5.5082,
+   "ci": [
+    1.0472,
+    9.768
+   ],
+   "raw_hourly": -8.6889,
+   "naive_monthly": -11.9717,
+   "verdict": "likely"
+  },
+  {
+   "company": 1233,
+   "group": "Gestión y mandos",
+   "n_men": 28,
+   "n_women": 15,
+   "planted": 4.0,
+   "truth": 3.593,
+   "unexplained": 5.3924,
+   "ci": [
+    1.9194,
+    8.7425
+   ],
+   "raw_hourly": 13.5191,
+   "naive_monthly": 4.6081,
+   "verdict": "likely"
+  },
+  {
+   "company": 1016,
+   "group": "Gestión y mandos",
+   "n_men": 27,
+   "n_women": 16,
+   "planted": 4.0,
+   "truth": 3.8159,
+   "unexplained": 5.569,
+   "ci": [
+    2.9236,
+    8.1423
+   ],
+   "raw_hourly": 0.5161,
+   "naive_monthly": 11.6095,
+   "verdict": "likely"
+  },
+  {
+   "company": 1248,
+   "group": "Servicios técnicos",
+   "n_men": 45,
+   "n_women": 7,
+   "planted": 4.0,
+   "truth": 3.45,
+   "unexplained": 5.1948,
+   "ci": [
+    2.1882,
+    8.1089
+   ],
+   "raw_hourly": -2.2426,
+   "naive_monthly": 2.5958,
+   "verdict": "likely"
+  },
+  {
+   "company": 1121,
+   "group": "Pisos y limpieza",
+   "n_men": 12,
+   "n_women": 220,
+   "planted": 4.0,
+   "truth": 3.6284,
+   "unexplained": 5.3692,
+   "ci": [
+    2.7814,
+    7.888
+   ],
+   "raw_hourly": 2.9819,
+   "naive_monthly": -3.1052,
+   "verdict": "likely"
+  },
+  {
+   "company": 1021,
+   "group": "Gestión y mandos",
+   "n_men": 31,
+   "n_women": 23,
+   "planted": 6.0,
+   "truth": 5.717,
+   "unexplained": 3.9786,
+   "ci": [
+    1.2589,
+    6.6234
+   ],
+   "raw_hourly": 11.183,
+   "naive_monthly": -15.2909,
+   "verdict": "review"
+  },
+  {
+   "company": 1281,
+   "group": "Cocina",
+   "n_men": 83,
+   "n_women": 36,
+   "planted": 4.0,
+   "truth": 3.9104,
+   "unexplained": 5.6336,
+   "ci": [
+    2.1694,
+    8.9751
+   ],
+   "raw_hourly": 9.1561,
+   "naive_monthly": 14.7103,
+   "verdict": "likely"
+  },
+  {
+   "company": 1273,
+   "group": "Cocina",
+   "n_men": 70,
+   "n_women": 36,
+   "planted": 4.0,
+   "truth": 3.7052,
+   "unexplained": 5.4126,
+   "ci": [
+    2.6437,
+    8.1028
+   ],
+   "raw_hourly": 0.8507,
+   "naive_monthly": -12.5619,
+   "verdict": "likely"
+  },
+  {
+   "company": 1276,
+   "group": "Gestión y mandos",
+   "n_men": 26,
+   "n_women": 28,
+   "planted": 6.0,
+   "truth": 5.6179,
+   "unexplained": 3.9248,
+   "ci": [
+    0.2296,
+    7.4831
+   ],
+   "raw_hourly": 9.7672,
+   "naive_monthly": 22.7592,
+   "verdict": "review"
+  },
+  {
+   "company": 1159,
+   "group": "Recepción",
+   "n_men": 23,
+   "n_women": 30,
+   "planted": 4.0,
+   "truth": 3.6123,
+   "unexplained": 5.2637,
+   "ci": [
+    2.0588,
+    8.3637
+   ],
+   "raw_hourly": 1.4631,
+   "naive_monthly": -35.5534,
+   "verdict": "likely"
+  },
+  {
+   "company": 1256,
+   "group": "Pisos y limpieza",
+   "n_men": 8,
+   "n_women": 155,
+   "planted": 6.0,
+   "truth": 5.4429,
+   "unexplained": 3.7922,
+   "ci": [
+    0.2665,
+    7.1932
+   ],
+   "raw_hourly": 11.4367,
+   "naive_monthly": 23.3996,
+   "verdict": "review"
+  },
+  {
+   "company": 1017,
+   "group": "Sala y bar",
+   "n_men": 103,
+   "n_women": 75,
+   "planted": 4.0,
+   "truth": 3.5621,
+   "unexplained": 5.1472,
+   "ci": [
+    2.8065,
+    7.4316
+   ],
+   "raw_hourly": -5.565,
+   "naive_monthly": -3.1871,
+   "verdict": "likely"
+  },
+  {
+   "company": 1060,
+   "group": "Cocina",
+   "n_men": 54,
+   "n_women": 54,
+   "planted": 4.0,
+   "truth": 3.9727,
+   "unexplained": 5.5141,
+   "ci": [
+    2.4912,
+    8.4433
+   ],
+   "raw_hourly": 15.154,
+   "naive_monthly": 18.5813,
+   "verdict": "likely"
+  },
+  {
+   "company": 1000,
+   "group": "Pisos y limpieza",
+   "n_men": 24,
+   "n_women": 105,
+   "planted": 6.0,
+   "truth": 5.6864,
+   "unexplained": 4.1611,
+   "ci": [
+    0.9316,
+    7.2854
+   ],
+   "raw_hourly": 6.0646,
+   "naive_monthly": 30.2553,
+   "verdict": "review"
+  },
+  {
+   "company": 1092,
+   "group": "Pisos y limpieza",
+   "n_men": 26,
+   "n_women": 126,
+   "planted": 6.0,
+   "truth": 5.5487,
+   "unexplained": 4.0299,
+   "ci": [
+    0.5615,
+    7.3774
+   ],
+   "raw_hourly": 15.6783,
+   "naive_monthly": 8.1141,
+   "verdict": "review"
+  },
+  {
+   "company": 1261,
+   "group": "Sala y bar",
+   "n_men": 17,
+   "n_women": 36,
+   "planted": 6.0,
+   "truth": 5.5365,
+   "unexplained": 4.0278,
+   "ci": [
+    0.6758,
+    7.2667
+   ],
+   "raw_hourly": 10.8854,
+   "naive_monthly": 5.3046,
+   "verdict": "review"
+  },
+  {
+   "company": 1018,
+   "group": "Servicios técnicos",
+   "n_men": 38,
+   "n_women": 9,
+   "planted": 4.0,
+   "truth": 3.7201,
+   "unexplained": 5.2155,
+   "ci": [
+    0.5645,
+    9.649
+   ],
+   "raw_hourly": 7.2272,
+   "naive_monthly": 22.6297,
+   "verdict": "likely"
+  },
+  {
+   "company": 1164,
+   "group": "Pisos y limpieza",
+   "n_men": 5,
+   "n_women": 70,
+   "planted": 4.0,
+   "truth": 3.5711,
+   "unexplained": 5.0454,
+   "ci": [
+    2.7908,
+    7.2478
+   ],
+   "raw_hourly": 2.3733,
+   "naive_monthly": -12.5571,
+   "verdict": "likely"
+  },
+  {
+   "company": 1060,
+   "group": "Sala y bar",
+   "n_men": 90,
+   "n_women": 73,
+   "planted": 6.0,
+   "truth": 5.7417,
+   "unexplained": 4.2881,
+   "ci": [
+    1.2997,
+    7.1861
+   ],
+   "raw_hourly": 9.9568,
+   "naive_monthly": 20.8761,
+   "verdict": "review"
+  },
+  {
+   "company": 1165,
+   "group": "Sala y bar",
+   "n_men": 35,
+   "n_women": 31,
+   "planted": 6.0,
+   "truth": 5.5759,
+   "unexplained": 4.1227,
+   "ci": [
+    0.9327,
+    7.21
+   ],
+   "raw_hourly": 8.942,
+   "naive_monthly": 2.3046,
+   "verdict": "review"
+  },
+  {
+   "company": 1253,
+   "group": "Recepción",
+   "n_men": 15,
+   "n_women": 19,
+   "planted": 4.0,
+   "truth": 3.7589,
+   "unexplained": 5.206,
+   "ci": [
+    1.5672,
+    8.7103
+   ],
+   "raw_hourly": 10.7059,
+   "naive_monthly": 6.5329,
+   "verdict": "likely"
+  },
+  {
+   "company": 1134,
+   "group": "Cocina",
+   "n_men": 19,
+   "n_women": 5,
+   "planted": 4.0,
+   "truth": 3.7872,
+   "unexplained": 5.2297,
+   "ci": [
+    1.2641,
+    9.036
+   ],
+   "raw_hourly": 9.2769,
+   "naive_monthly": 7.7978,
+   "verdict": "likely"
+  },
+  {
+   "company": 1255,
+   "group": "Recepción",
+   "n_men": 28,
+   "n_women": 42,
+   "planted": 4.0,
+   "truth": 3.6607,
+   "unexplained": 5.0898,
+   "ci": [
+    1.9262,
+    8.1514
+   ],
+   "raw_hourly": 2.9078,
+   "naive_monthly": 19.3723,
+   "verdict": "likely"
+  },
+  {
+   "company": 1048,
+   "group": "Servicios técnicos",
+   "n_men": 40,
+   "n_women": 5,
+   "planted": 6.0,
+   "truth": 5.7395,
+   "unexplained": 4.3118,
+   "ci": [
+    1.3073,
+    7.2248
+   ],
+   "raw_hourly": -3.8909,
+   "naive_monthly": -7.4315,
+   "verdict": "review"
+  },
+  {
+   "company": 1138,
+   "group": "Pisos y limpieza",
+   "n_men": 5,
+   "n_women": 87,
+   "planted": 6.0,
+   "truth": 5.5724,
+   "unexplained": 4.1612,
+   "ci": [
+    0.7575,
+    7.4481
+   ],
+   "raw_hourly": -4.1329,
+   "naive_monthly": -11.6116,
+   "verdict": "review"
+  },
+  {
+   "company": 1212,
+   "group": "Pisos y limpieza",
+   "n_men": 5,
+   "n_women": 95,
+   "planted": 4.0,
+   "truth": 3.7432,
+   "unexplained": 5.1092,
+   "ci": [
+    1.0428,
+    9.0084
+   ],
+   "raw_hourly": 7.0263,
+   "naive_monthly": 8.8856,
+   "verdict": "likely"
+  },
+  {
+   "company": 1096,
+   "group": "Servicios técnicos",
+   "n_men": 78,
+   "n_women": 21,
+   "planted": 6.0,
+   "truth": 5.5871,
+   "unexplained": 4.2228,
+   "ci": [
+    2.0909,
+    6.3083
+   ],
+   "raw_hourly": 4.3517,
+   "naive_monthly": -1.6907,
+   "verdict": "review"
+  },
+  {
+   "company": 1165,
+   "group": "Cocina",
+   "n_men": 38,
+   "n_women": 13,
+   "planted": 6.0,
+   "truth": 5.6698,
+   "unexplained": 4.3075,
+   "ci": [
+    0.0801,
+    8.3561
+   ],
+   "raw_hourly": 11.5337,
+   "naive_monthly": 19.8562,
+   "verdict": "review"
+  },
+  {
+   "company": 1146,
+   "group": "Sala y bar",
+   "n_men": 61,
+   "n_women": 124,
+   "planted": 6.0,
+   "truth": 5.5089,
+   "unexplained": 4.1739,
+   "ci": [
+    2.2563,
+    6.0539
+   ],
+   "raw_hourly": 5.8779,
+   "naive_monthly": -3.9041,
+   "verdict": "review"
+  },
+  {
+   "company": 1219,
+   "group": "Gestión y mandos",
+   "n_men": 45,
+   "n_women": 30,
+   "planted": 6.0,
+   "truth": 5.4396,
+   "unexplained": 4.2056,
+   "ci": [
+    1.7025,
+    6.6451
+   ],
+   "raw_hourly": 7.7016,
+   "naive_monthly": -12.9618,
+   "verdict": "review"
+  },
+  {
+   "company": 1270,
+   "group": "Cocina",
+   "n_men": 153,
+   "n_women": 46,
+   "planted": 6.0,
+   "truth": 5.7137,
+   "unexplained": 4.4862,
+   "ci": [
+    1.5049,
+    7.3773
+   ],
+   "raw_hourly": 3.2492,
+   "naive_monthly": -26.5579,
+   "verdict": "review"
+  },
+  {
+   "company": 1097,
+   "group": "Pisos y limpieza",
+   "n_men": 16,
+   "n_women": 136,
+   "planted": 4.0,
+   "truth": 3.8533,
+   "unexplained": 5.0723,
+   "ci": [
+    2.2931,
+    7.7724
+   ],
+   "raw_hourly": 3.3311,
+   "naive_monthly": -16.6246,
+   "verdict": "likely"
+  },
+  {
+   "company": 1050,
+   "group": "Cocina",
+   "n_men": 39,
+   "n_women": 36,
+   "planted": 4.0,
+   "truth": 3.927,
+   "unexplained": 5.1301,
+   "ci": [
+    2.1684,
+    8.0021
+   ],
+   "raw_hourly": 9.2032,
+   "naive_monthly": 21.9154,
+   "verdict": "likely"
+  },
+  {
+   "company": 1216,
+   "group": "Gestión y mandos",
+   "n_men": 55,
+   "n_women": 27,
+   "planted": 6.0,
+   "truth": 5.5674,
+   "unexplained": 4.3784,
+   "ci": [
+    1.4647,
+    7.2059
+   ],
+   "raw_hourly": 1.8424,
+   "naive_monthly": -5.5653,
+   "verdict": "review"
+  },
+  {
+   "company": 1073,
+   "group": "Recepción",
+   "n_men": 10,
+   "n_women": 39,
+   "planted": 6.0,
+   "truth": 5.7874,
+   "unexplained": 4.6045,
+   "ci": [
+    0.3396,
+    8.6869
+   ],
+   "raw_hourly": 10.1398,
+   "naive_monthly": 20.901,
+   "verdict": "review"
+  },
+  {
+   "company": 1212,
+   "group": "Recepción",
+   "n_men": 20,
+   "n_women": 41,
+   "planted": 6.0,
+   "truth": 5.7814,
+   "unexplained": 4.6024,
+   "ci": [
+    0.8982,
+    8.1682
+   ],
+   "raw_hourly": 2.0085,
+   "naive_monthly": 14.3085,
+   "verdict": "review"
+  },
+  {
+   "company": 1069,
+   "group": "Servicios técnicos",
+   "n_men": 34,
+   "n_women": 7,
+   "planted": 4.0,
+   "truth": 3.9005,
+   "unexplained": 5.0686,
+   "ci": [
+    0.0669,
+    9.8199
+   ],
+   "raw_hourly": 2.0072,
+   "naive_monthly": 11.9819,
+   "verdict": "likely"
+  },
+  {
+   "company": 1185,
+   "group": "Recepción",
+   "n_men": 17,
+   "n_women": 36,
+   "planted": 6.0,
+   "truth": 5.5223,
+   "unexplained": 4.3692,
+   "ci": [
+    0.5498,
+    8.0418
+   ],
+   "raw_hourly": 2.9777,
+   "naive_monthly": 10.6271,
+   "verdict": "review"
+  },
+  {
+   "company": 1101,
+   "group": "Gestión y mandos",
+   "n_men": 36,
+   "n_women": 20,
+   "planted": 6.0,
+   "truth": 5.3915,
+   "unexplained": 4.2615,
+   "ci": [
+    0.9863,
+    7.4284
+   ],
+   "raw_hourly": 7.007,
+   "naive_monthly": -9.1759,
+   "verdict": "review"
+  },
+  {
+   "company": 1110,
+   "group": "Recepción",
+   "n_men": 35,
+   "n_women": 52,
+   "planted": 6.0,
+   "truth": 5.8702,
+   "unexplained": 4.7837,
+   "ci": [
+    2.1998,
+    7.2993
+   ],
+   "raw_hourly": 16.0992,
+   "naive_monthly": 24.4757,
+   "verdict": "review"
+  },
+  {
+   "company": 1213,
+   "group": "Recepción",
+   "n_men": 29,
+   "n_women": 64,
+   "planted": 4.0,
+   "truth": 3.9267,
+   "unexplained": 5.0112,
+   "ci": [
+    2.605,
+    7.3578
+   ],
+   "raw_hourly": 4.5068,
+   "naive_monthly": 16.2867,
+   "verdict": "likely"
+  },
+  {
+   "company": 1285,
+   "group": "Cocina",
+   "n_men": 41,
+   "n_women": 16,
+   "planted": 6.0,
+   "truth": 5.6806,
+   "unexplained": 4.6537,
+   "ci": [
+    1.6165,
+    7.5972
+   ],
+   "raw_hourly": 7.4889,
+   "naive_monthly": 14.6177,
+   "verdict": "review"
+  },
+  {
+   "company": 1235,
+   "group": "Pisos y limpieza",
+   "n_men": 32,
+   "n_women": 110,
+   "planted": 6.0,
+   "truth": 5.6418,
+   "unexplained": 4.6247,
+   "ci": [
+    2.4379,
+    6.7624
+   ],
+   "raw_hourly": 2.0734,
+   "naive_monthly": -36.9082,
+   "verdict": "review"
+  },
+  {
+   "company": 1004,
+   "group": "Sala y bar",
+   "n_men": 129,
+   "n_women": 90,
+   "planted": 6.0,
+   "truth": 5.5574,
+   "unexplained": 4.5422,
+   "ci": [
+    2.4469,
+    6.5925
+   ],
+   "raw_hourly": 7.1373,
+   "naive_monthly": 3.9623,
+   "verdict": "review"
+  },
+  {
+   "company": 1256,
+   "group": "Sala y bar",
+   "n_men": 105,
+   "n_women": 148,
+   "planted": 6.0,
+   "truth": 5.5536,
+   "unexplained": 4.5413,
+   "ci": [
+    3.1816,
+    5.8819
+   ],
+   "raw_hourly": 3.8572,
+   "naive_monthly": -0.6688,
+   "verdict": "review"
+  },
+  {
+   "company": 1299,
+   "group": "Gestión y mandos",
+   "n_men": 36,
+   "n_women": 21,
+   "planted": 6.0,
+   "truth": 5.3595,
+   "unexplained": 4.358,
+   "ci": [
+    1.4636,
+    7.1674
+   ],
+   "raw_hourly": -4.5022,
+   "naive_monthly": -44.7757,
+   "verdict": "review"
+  },
+  {
+   "company": 1258,
+   "group": "Sala y bar",
+   "n_men": 39,
+   "n_women": 52,
+   "planted": 6.0,
+   "truth": 5.5537,
+   "unexplained": 4.5608,
+   "ci": [
+    2.2969,
+    6.7722
+   ],
+   "raw_hourly": 2.4911,
+   "naive_monthly": 10.5653,
+   "verdict": "review"
+  },
+  {
+   "company": 1003,
+   "group": "Pisos y limpieza",
+   "n_men": 30,
+   "n_women": 123,
+   "planted": 6.0,
+   "truth": 5.7288,
+   "unexplained": 4.757,
+   "ci": [
+    2.7991,
+    6.6754
+   ],
+   "raw_hourly": 4.068,
+   "naive_monthly": 9.5825,
+   "verdict": "review"
+  },
+  {
+   "company": 1116,
+   "group": "Cocina",
+   "n_men": 91,
+   "n_women": 52,
+   "planted": 6.0,
+   "truth": 5.4628,
+   "unexplained": 4.5123,
+   "ci": [
+    2.3127,
+    6.6625
+   ],
+   "raw_hourly": 11.1719,
+   "naive_monthly": 13.6876,
+   "verdict": "review"
+  },
+  {
+   "company": 1200,
+   "group": "Sala y bar",
+   "n_men": 51,
+   "n_women": 67,
+   "planted": 6.0,
+   "truth": 5.579,
+   "unexplained": 4.6321,
+   "ci": [
+    2.1045,
+    7.0944
+   ],
+   "raw_hourly": 2.4328,
+   "naive_monthly": -13.256,
+   "verdict": "review"
+  },
+  {
+   "company": 1079,
+   "group": "Pisos y limpieza",
+   "n_men": 20,
+   "n_women": 166,
+   "planted": 6.0,
+   "truth": 5.562,
+   "unexplained": 4.6277,
+   "ci": [
+    1.6684,
+    7.4979
+   ],
+   "raw_hourly": 5.7168,
+   "naive_monthly": -1.6876,
+   "verdict": "review"
+  },
+  {
+   "company": 1085,
+   "group": "Sala y bar",
+   "n_men": 89,
+   "n_women": 138,
+   "planted": 6.0,
+   "truth": 5.6901,
+   "unexplained": 4.7657,
+   "ci": [
+    2.6022,
+    6.8811
+   ],
+   "raw_hourly": 7.6809,
+   "naive_monthly": 8.4708,
+   "verdict": "review"
+  },
+  {
+   "company": 1120,
+   "group": "Recepción",
+   "n_men": 10,
+   "n_women": 31,
+   "planted": 6.0,
+   "truth": 5.4892,
+   "unexplained": 4.5754,
+   "ci": [
+    0.8202,
+    8.1884
+   ],
+   "raw_hourly": 4.2925,
+   "naive_monthly": 20.5836,
+   "verdict": "review"
+  },
+  {
+   "company": 1177,
+   "group": "Cocina",
+   "n_men": 101,
+   "n_women": 36,
+   "planted": 6.0,
+   "truth": 5.8965,
+   "unexplained": 4.9844,
+   "ci": [
+    2.9494,
+    6.9767
+   ],
+   "raw_hourly": 7.7162,
+   "naive_monthly": -7.2249,
+   "verdict": "review"
+  },
+  {
+   "company": 1135,
+   "group": "Recepción",
+   "n_men": 41,
+   "n_women": 61,
+   "planted": 6.0,
+   "truth": 5.518,
+   "unexplained": 4.6222,
+   "ci": [
+    2.1963,
+    6.988
+   ],
+   "raw_hourly": 12.9407,
+   "naive_monthly": 13.9963,
+   "verdict": "review"
+  },
+  {
+   "company": 1215,
+   "group": "Gestión y mandos",
+   "n_men": 45,
+   "n_women": 21,
+   "planted": 6.0,
+   "truth": 5.6056,
+   "unexplained": 4.7317,
+   "ci": [
+    1.5951,
+    7.7683
+   ],
+   "raw_hourly": 4.9631,
+   "naive_monthly": -9.1075,
+   "verdict": "review"
+  },
+  {
+   "company": 1234,
+   "group": "Sala y bar",
+   "n_men": 86,
+   "n_women": 83,
+   "planted": 6.0,
+   "truth": 5.4825,
+   "unexplained": 4.6505,
+   "ci": [
+    2.6715,
+    6.5893
+   ],
+   "raw_hourly": -2.403,
+   "naive_monthly": -18.2379,
+   "verdict": "review"
+  },
+  {
+   "company": 1125,
+   "group": "Sala y bar",
+   "n_men": 39,
+   "n_women": 48,
+   "planted": 6.0,
+   "truth": 5.4999,
+   "unexplained": 4.6904,
+   "ci": [
+    1.8094,
+    7.4869
+   ],
+   "raw_hourly": 9.2304,
+   "naive_monthly": 16.5059,
+   "verdict": "review"
+  },
+  {
+   "company": 1111,
+   "group": "Sala y bar",
+   "n_men": 60,
+   "n_women": 75,
+   "planted": 6.0,
+   "truth": 5.6645,
+   "unexplained": 4.8618,
+   "ci": [
+    2.3372,
+    7.3212
+   ],
+   "raw_hourly": 5.214,
+   "naive_monthly": 2.4702,
+   "verdict": "review"
+  },
+  {
+   "company": 1094,
+   "group": "Cocina",
+   "n_men": 84,
+   "n_women": 34,
+   "planted": 6.0,
+   "truth": 5.742,
+   "unexplained": 4.9876,
+   "ci": [
+    2.8206,
+    7.1063
+   ],
+   "raw_hourly": 9.5341,
+   "naive_monthly": 21.4237,
+   "verdict": "review"
+  },
+  {
+   "company": 1262,
+   "group": "Gestión y mandos",
+   "n_men": 20,
+   "n_women": 21,
+   "planted": 6.0,
+   "truth": 5.4468,
+   "unexplained": 4.7104,
+   "ci": [
+    1.75,
+    7.5816
+   ],
+   "raw_hourly": 7.8758,
+   "naive_monthly": 18.3216,
+   "verdict": "review"
+  },
+  {
+   "company": 1249,
+   "group": "Recepción",
+   "n_men": 26,
+   "n_women": 100,
+   "planted": 6.0,
+   "truth": 5.5402,
+   "unexplained": 4.9017,
+   "ci": [
+    2.5668,
+    7.1806
+   ],
+   "raw_hourly": 1.9325,
+   "naive_monthly": 4.7394,
+   "verdict": "review"
+  },
+  {
+   "company": 1118,
+   "group": "Cocina",
+   "n_men": 37,
+   "n_women": 14,
+   "planted": 6.0,
+   "truth": 5.4772,
+   "unexplained": 4.8727,
+   "ci": [
+    1.9762,
+    7.6837
+   ],
+   "raw_hourly": 4.3226,
+   "naive_monthly": -15.5237,
+   "verdict": "review"
+  },
+  {
+   "company": 1225,
+   "group": "Gestión y mandos",
+   "n_men": 26,
+   "n_women": 18,
+   "planted": 6.0,
+   "truth": 5.3717,
+   "unexplained": 4.7679,
+   "ci": [
+    1.676,
+    7.7626
+   ],
+   "raw_hourly": -1.9126,
+   "naive_monthly": 6.6538,
+   "verdict": "review"
+  },
+  {
+   "company": 1122,
+   "group": "Recepción",
+   "n_men": 21,
+   "n_women": 53,
+   "planted": 6.0,
+   "truth": 5.5143,
+   "unexplained": 4.9812,
+   "ci": [
+    2.0,
+    7.8717
+   ],
+   "raw_hourly": 8.8184,
+   "naive_monthly": -9.0655,
+   "verdict": "review"
+  },
+  {
+   "company": 1014,
+   "group": "Cocina",
+   "n_men": 145,
+   "n_women": 77,
+   "planted": 6.0,
+   "truth": 5.4681,
+   "unexplained": 4.9353,
+   "ci": [
+    3.2086,
+    6.6311
+   ],
+   "raw_hourly": 0.6186,
+   "naive_monthly": -4.8554,
+   "verdict": "review"
+  },
+  {
+   "company": 1235,
+   "group": "Gestión y mandos",
+   "n_men": 43,
+   "n_women": 20,
+   "planted": 6.0,
+   "truth": 5.353,
+   "unexplained": 4.8346,
+   "ci": [
+    2.1513,
+    7.4443
+   ],
+   "raw_hourly": -8.2952,
+   "naive_monthly": -2.2729,
+   "verdict": "review"
+  },
+  {
+   "company": 1188,
+   "group": "Pisos y limpieza",
+   "n_men": 28,
+   "n_women": 109,
+   "planted": 6.0,
+   "truth": 5.4476,
+   "unexplained": 4.9905,
+   "ci": [
+    2.7842,
+    7.1467
+   ],
+   "raw_hourly": 4.5155,
+   "naive_monthly": 18.6628,
+   "verdict": "review"
+  },
+  {
+   "company": 1125,
+   "group": "Recepción",
+   "n_men": 9,
+   "n_women": 20,
+   "planted": 6.0,
+   "truth": 5.2716,
+   "unexplained": 4.9889,
+   "ci": [
+    0.8945,
+    8.9142
+   ],
+   "raw_hourly": 1.3747,
+   "naive_monthly": -0.1362,
+   "verdict": "review"
+  }
+ ]
+}
